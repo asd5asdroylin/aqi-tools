@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精品報價單／請款單 一鍵生成器</title>
+<style>
+:root{--pri:#2F5D46;--pri2:#EAF1EC;--ink:#2B2A26;--mute:#7A756B;--line:#E4DCCB;--paper:#FFFFFF;--bg:#F7F2E7}
+body.t-amber{--pri:#B9772B;--pri2:#FAF0E0}
+body.t-rose{--pri:#9A4B58;--pri2:#F8ECEE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:14px}
+.app{display:grid;grid-template-columns:470px 1fr;height:100vh}
+.panel{overflow-y:auto;padding:20px 22px 40px;background:#FBF8F1;border-right:1px solid var(--line)}
+.panel h1{font-size:20px;margin:0 0 4px;color:var(--pri)}
+.panel .sub{color:var(--mute);font-size:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--pri);letter-spacing:.08em}
+.seg{display:flex;background:var(--pri2);border-radius:999px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:8px 0;border-radius:999px;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--pri);color:#fff}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+textarea{resize:vertical;min-height:54px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{display:flex;gap:10px;align-items:center}
+.sw i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw i.on{box-shadow:0 0 0 2.5px var(--ink)}
+.row{display:grid;grid-template-columns:1.3fr 1fr 52px 78px 28px;gap:5px;margin-bottom:6px;align-items:center}
+.row input{padding:6px}
+.row button{border:0;background:#f3e3df;color:#a34;border-radius:6px;cursor:pointer;height:30px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.p{background:var(--pri);color:#fff}.btn.s{background:var(--pri2);color:var(--pri)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.stage{overflow:auto;padding:28px;display:flex;justify-content:center;align-items:flex-start}
+.sheet{width:210mm;min-height:297mm;background:var(--paper);box-shadow:0 18px 50px -12px rgba(60,50,30,.25);padding:16mm 16mm 14mm;position:relative;display:flex;flex-direction:column;font-size:13px;line-height:1.55}
+.sheet:before{content:"";position:absolute;left:0;top:0;right:0;height:7mm;background:var(--pri)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-top:6mm;padding-bottom:5mm;border-bottom:2px solid var(--pri)}
+.hd .co{font-size:21px;font-weight:800;color:var(--pri)}
+.hd .co small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:3px;white-space:pre-line}
+.hd .ti{text-align:right}
+.hd .ti b{font-size:26px;letter-spacing:.2em;color:var(--pri);display:block}
+.hd .ti span{font-size:11px;letter-spacing:.18em;color:var(--mute)}
+.meta{display:grid;grid-template-columns:1.2fr 1fr;gap:8mm;margin:6mm 0}
+.meta .b{background:var(--pri2);border-radius:8px;padding:9px 12px}
+.meta .b h4{margin:0 0 3px;font-size:11px;letter-spacing:.14em;color:var(--pri)}
+.meta .b div{white-space:pre-line}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--pri);color:#fff;font-weight:600;padding:7px 8px;font-size:12px;text-align:left}
+thead th.r,td.r{text-align:right}
+tbody tr{break-inside:avoid;page-break-inside:avoid}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td .sp{color:var(--mute);font-size:11.5px;white-space:pre-line}
+.tot{margin:5mm 0 0 auto;width:78mm;break-inside:avoid;page-break-inside:avoid}
+.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .g{border-top:2px solid var(--pri);margin-top:3px;padding-top:7px;font-size:17px;font-weight:800;color:var(--pri)}
+.cap{margin-top:4mm;background:var(--pri2);border-radius:8px;padding:8px 12px;display:flex;gap:10px;break-inside:avoid;page-break-inside:avoid}
+.cap b{color:var(--pri);white-space:nowrap}
+.ft{margin-top:auto;padding-top:6mm;break-inside:avoid;page-break-inside:avoid}
+.ft .bk,.ft .nt{font-size:12px;white-space:pre-line;margin-top:4mm}
+.ft h4{margin:0 0 2px;font-size:11px;letter-spacing:.14em;color:var(--pri)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:9mm;font-size:12px;color:var(--mute)}
+.sign div{border-top:1px solid var(--ink);padding-top:4px}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff}
+ .panel{display:none}
+ .app{display:block;height:auto}
+ .stage{padding:0;display:block;overflow:visible}
+ .sheet{box-shadow:none;width:210mm;height:296mm;min-height:0;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:980px){.app{display:block;height:auto}.panel{border:0}.stage{padding:10px;zoom:.45}}
+</style>
+</head>
+<body class="t-green">
+<div class="app">
+<aside class="panel">
+  <h1>報價單／請款單 生成器</h1>
+  <div class="sub">離線單檔・資料只存在這台電腦・填完直接輸出 PDF</div>
+
+  <div class="card">
+    <div class="seg" id="mode"><button data-m="Q" class="on">報價單 Quotation</button><button data-m="I">請款單 Invoice</button></div>
+    <div class="sw" style="margin-top:12px"><span style="color:var(--mute);font-size:12px">品牌配色</span>
+      <i data-t="t-green" style="background:#2F5D46" class="on" title="墨綠"></i>
+      <i data-t="t-amber" style="background:#B9772B" title="暖琥珀"></i>
+      <i data-t="t-rose" style="background:#9A4B58" title="乾燥玫瑰"></i></div>
+  </div>
+
+  <div class="card"><h2>我的公司／工作室（自動記憶）</h2>
+    <label>名稱</label><input id="coName" placeholder="例：森系設計工作室">
+    <div class="g2"><div><label>統一編號</label><input id="coId"></div><div><label>聯絡人</label><input id="coPerson"></div></div>
+    <label>電話／Email／地址</label><textarea id="coContact"></textarea>
+    <label>匯款銀行與帳號</label><textarea id="coBank"></textarea>
+  </div>
+
+  <div class="card"><h2>單據資訊</h2>
+    <div class="g2"><div><label>單號</label><input id="no"></div><div><label>日期</label><input id="date" type="date"></div></div>
+    <div class="g2"><div><label id="dueLbl">報價有效日</label><input id="due" type="date"></div><div><label>專案名稱</label><input id="proj"></div></div>
+    <label>客戶名稱</label><input id="cName">
+    <div class="g2"><div><label>客戶統編</label><input id="cId"></div><div><label>聯絡人／電話</label><input id="cContact"></div></div>
+  </div>
+
+  <div class="card"><h2>品項</h2>
+    <div class="row" style="font-size:11px;color:var(--mute)"><span>品名</span><span>規格</span><span>數量</span><span>單價</span><span></span></div>
+    <div id="items"></div>
+    <div class="btns" style="margin-top:8px"><button class="btn s" id="add">＋ 新增品項</button></div>
+    <label style="margin-top:12px">稅別</label>
+    <select id="tax"><option value="ex">未稅報價（另加 5% 營業稅）</option><option value="in">含稅報價（單價已含 5%）</option><option value="none">免稅</option></select>
+  </div>
+
+  <div class="card"><h2>備註條款</h2><textarea id="note" rows="4"></textarea></div>
+
+  <div class="btns">
+    <button class="btn p" id="pdf">一鍵輸出 A4 PDF</button>
+    <button class="btn s" id="demo">帶入示範案例</button>
+    <button class="btn s" id="clr">清空品項</button>
+  </div>
+  <p style="color:var(--mute);font-size:11.5px">按「輸出 PDF」後，在列印視窗選「另存為 PDF」，邊界選「無」，勾選「背景圖形」。</p>
+</aside>
+
+<main class="stage"><div class="sheet" id="sheet">
+  <div class="hd">
+    <div class="co"><span id="vCo"></span><small id="vCoSub"></small></div>
+    <div class="ti"><b id="vTitle"></b><span id="vEn"></span></div>
+  </div>
+  <div class="meta">
+    <div class="b"><h4 id="vToLbl">客戶 TO</h4><div id="vTo"></div></div>
+    <div class="b"><h4>單據資訊</h4><div id="vInfo"></div></div>
+  </div>
+  <table><thead><tr><th style="width:6%">#</th><th>品名／規格</th><th class="r" style="width:10%">數量</th><th class="r" style="width:16%">單價</th><th class="r" style="width:18%">小計</th></tr></thead><tbody id="vRows"></tbody></table>
+  <div class="tot" id="vTot"></div>
+  <div class="cap"><b>新台幣大寫</b><span id="vCap"></span></div>
+  <div class="ft">
+    <div class="bk"><h4>匯款資訊</h4><span id="vBank"></span></div>
+    <div class="nt"><h4>備註條款</h4><span id="vNote"></span></div>
+    <div class="sign"><div id="vSignA">報價方簽章</div><div>客戶確認簽章</div></div>
+  </div>
+</div></main>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var KEY="qig_company_v1",S={mode:"Q",theme:"t-green",items:[]};
+var CO=["coName","coId","coPerson","coContact","coBank"];
+var F=["no","date","due","proj","cName","cId","cContact","tax","note"].concat(CO);
+var DEF_NOTE="1. 本報價含一次修改，超出範圍另行報價。\n2. 付款方式：簽約後先付 50% 訂金，完工後付尾款。\n3. 如需發票，請提供統一編號。";
+
+function money(n){return n.toLocaleString("en-US")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// 繁體中文大寫金額（支援到兆）；逐段處理，確保萬／億之間的「零」正確
+function cnUpper(n){ // 以逐段處理確保「萬／億」之間的零正確
+  n=Math.round(n); if(!n) return "新台幣零元整";
+  var D="零壹貳參肆伍陸柒捌玖",U=["","拾","佰","仟"],B=["","萬","億","兆"];
+  var parts=[];while(n>0){parts.push(n%10000);n=Math.floor(n/10000)}
+  var out="";
+  for(var k=parts.length-1;k>=0;k--){
+    var seg=parts[k];
+    if(seg===0){ if(out&&out.slice(-1)!=="零") out+="零"; continue }
+    var t="",z=false;
+    for(var i=3;i>=0;i--){var d=Math.floor(seg/Math.pow(10,i))%10;
+      if(d===0){ if(t&&!z){z=true} }
+      else{ if(z){t+="零";z=false} t+=D[d]+U[i] }
+    }
+    if(out&&seg<1000&&out.slice(-1)!=="零") out+="零";
+    out+=t+B[k];
+  }
+  return "新台幣"+out.replace(/零+$/,"")+"元整";
+}
+
+function calc(){
+  var sum=0;S.items.forEach(function(it){it.sub=(+it.qty||0)*(+it.price||0);sum+=it.sub});
+  var m=$("#tax").value,sub,tax,total;
+  if(m==="ex"){sub=sum;tax=Math.round(sum*0.05);total=sub+tax}
+  else if(m==="in"){total=sum;sub=Math.round(sum/1.05);tax=total-sub}
+  else{sub=sum;tax=0;total=sum}
+  return{sub:sub,tax:tax,total:total,m:m};
+}
+
+function renderItems(){
+  $("#items").innerHTML=S.items.map(function(it,i){
+    return '<div class="row"><input data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" placeholder="品名"><input data-i="'+i+'" data-k="spec" value="'+esc(it.spec)+'" placeholder="規格"><input data-i="'+i+'" data-k="qty" type="number" min="0" value="'+esc(it.qty)+'"><input data-i="'+i+'" data-k="price" type="number" min="0" value="'+esc(it.price)+'"><button data-del="'+i+'" title="刪除">✕</button></div>'}).join("");
+}
+
+function render(){
+  var q=S.mode==="Q",c=calc();
+  $("#vTitle").textContent=q?"報 價 單":"請 款 單";
+  $("#vEn").textContent=q?"QUOTATION":"INVOICE";
+  $("#dueLbl").textContent=q?"報價有效日":"付款期限";
+  $("#vToLbl").textContent=q?"報價對象 TO":"請款對象 TO";
+  $("#vSignA").textContent=q?"報價方簽章":"請款方簽章";
+  $("#vCo").textContent=$("#coName").value||"（您的公司／工作室名稱）";
+  $("#vCoSub").textContent=[$("#coId").value&&"統編 "+$("#coId").value,$("#coPerson").value&&"聯絡人 "+$("#coPerson").value,$("#coContact").value].filter(Boolean).join("\n");
+  $("#vTo").textContent=[$("#cName").value||"（客戶名稱）",$("#cId").value&&"統編 "+$("#cId").value,$("#cContact").value].filter(Boolean).join("\n");
+  $("#vInfo").textContent=["單號："+($("#no").value||"-"),"日期："+($("#date").value||"-"),(q?"有效日：":"付款期限：")+($("#due").value||"-"),$("#proj").value&&"專案："+$("#proj").value].filter(Boolean).join("\n");
+  $("#vRows").innerHTML=S.items.map(function(it,i){
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(it.name||"-")+(it.spec?'<div class="sp">'+esc(it.spec)+'</div>':"")+'</td><td class="r">'+esc(it.qty)+'</td><td class="r">'+money(+it.price||0)+'</td><td class="r">'+money(it.sub)+'</td></tr>'}).join("");
+  var label=c.m==="ex"?"營業稅 5%（外加）":c.m==="in"?"營業稅 5%（內含）":"免稅";
+  $("#vTot").innerHTML='<div><span>'+(c.m==="in"?"未稅小計":"小計")+'</span><span>NT$ '+money(c.sub)+'</span></div><div><span>'+label+'</span><span>NT$ '+money(c.tax)+'</span></div><div class="g"><span>'+(c.m==="none"?"總計":"含稅總計")+'</span><span>NT$ '+money(c.total)+'</span></div>';
+  $("#vCap").textContent=cnUpper(c.total);
+  $("#vBank").textContent=$("#coBank").value||"（請填寫匯款銀行與帳號）";
+  $("#vNote").textContent=$("#note").value;
+}
+
+function save(){var o={};CO.forEach(function(k){o[k]=$("#"+k).value});o.note=$("#note").value;o.theme=S.theme;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");CO.concat(["note"]).forEach(function(k){if(o[k]!=null)$("#"+k).value=o[k]});if(o.theme)setTheme(o.theme)}catch(e){}}
+function setTheme(t){S.theme=t;document.body.className=t;document.querySelectorAll(".sw i").forEach(function(i){i.classList.toggle("on",i.dataset.t===t)})}
+function setMode(m){S.mode=m;document.querySelectorAll("#mode button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});
+  var p=(m==="Q"?"Q":"INV")+"-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-001";$("#no").value=p;render()}
+function ymd(d){return d.toISOString().slice(0,10)}
+
+document.querySelectorAll("#mode button").forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
+document.querySelectorAll(".sw i").forEach(function(i){i.onclick=function(){setTheme(i.dataset.t);save()}});
+F.forEach(function(k){$("#"+k).addEventListener("input",function(){render();save()})});
+$("#items").addEventListener("input",function(e){var t=e.target;if(t.dataset.k){S.items[t.dataset.i][t.dataset.k]=t.value;render()}});
+$("#items").addEventListener("click",function(e){if(e.target.dataset.del!=null){S.items.splice(e.target.dataset.del,1);renderItems();render()}});
+$("#add").onclick=function(){S.items.push({name:"",spec:"",qty:1,price:0});renderItems();render()};
+$("#clr").onclick=function(){S.items=[];renderItems();render()};
+$("#pdf").onclick=function(){window.print()};
+$("#demo").onclick=function(){
+  var v={coName:"森野設計工作室",coId:"12345678",coPerson:"林小森",coContact:"02-2345-6789\nhello@senye.design\n台北市大安區和平東路一段 100 號",coBank:"玉山銀行（808）仁愛分行\n帳號 0123-456-789-012\n戶名 森野設計工作室",
+   cName:"暖暖咖啡有限公司",cId:"87654321",cContact:"王店長 0912-345-678",proj:"咖啡店品牌視覺與店面裝修",note:DEF_NOTE};
+  Object.keys(v).forEach(function(k){$("#"+k).value=v[k]});
+  $("#date").value=ymd(new Date());$("#due").value=ymd(new Date(Date.now()+14*864e5));
+  S.items=[{name:"品牌識別設計",spec:"Logo、色票、名片、菜單",qty:1,price:28000},{name:"店面招牌設計",spec:"含現場丈量與施工圖",qty:1,price:12000},{name:"室內軟裝規劃",spec:"燈光、家具、綠植配置（每小時）",qty:20,price:1200},{name:"開幕宣傳物",spec:"海報 A2、DM 傳單",qty:3,price:3500}];
+  renderItems();render();save();
+};
+
+load();
+$("#date").value=ymd(new Date());$("#due").value=ymd(new Date(Date.now()+14*864e5));
+if(!$("#note").value)$("#note").value=DEF_NOTE;
+setMode("Q");
+window.__cnUpper=cnUpper;
+})();
+</script>
+</body>
+</html>

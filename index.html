@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿奇 AI 實戰｜免費離線工具箱</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --ink: #1f2a24;
+      --muted: #5a655e;
+      --accent: #1e4d3b;
+      --accent-hover: #15382b;
+      --border: #e3ddd0;
+      --tag-bg: #e9f2ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0.5px;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(30, 77, 59, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card .ep {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .card h2 {
+      margin: 6px 0 10px;
+      font-size: 20px;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #faf8f4;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">免登入・完全免費・斷網也能用</div>
+      <h1>阿奇 AI 實戰｜免費離線工具箱</h1>
+      <p class="sub">所有工具皆為「單一 HTML 檔」，資料只留在你自己的電腦裡，不綁雲端、不收月費。</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="ep">EP03 工具包</div>
+          <h2>精品級報價單／請款單一鍵生成器</h2>
+          <p>報價單與請款單一鍵切換、未稅／含稅／免稅 5% 營業稅自動算、繁體中文大寫金額自動產生、公司資料本機記憶、一鍵輸出 A4 PDF。</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="./ep03/">免費領取＋萬用提示詞</a>
+          <a class="btn btn-ghost" href="./ep03/quote_invoice_generator.html" target="_blank" rel="noopener">直接線上試用</a>
+        </div>
+      </article>
+
+      <article class="card" style="opacity: 0.78; border-style: dashed;">
+        <div>
+          <div class="ep">EP04 籌備中</div>
+          <h2>高價值剛需離線軟體（敬請期待）</h2>
+          <p>台股／美股財報選股雷達、小店進銷存＋毛利預警系統陸續上線。歡迎到 YouTube 留言許願你的行業需求！</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.youtube.com/@aqi_ai" target="_blank" rel="noopener">前往阿奇 YouTube 頻道</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 阿奇 AI 實戰 (@aqi_ai)</span>
+      <span>需要依你的行業客製（加 Logo、多幣別、客戶資料庫）？歡迎於 <a href="https://www.youtube.com/@aqi_ai" target="_blank" rel="noopener">YouTube 影片下方留言</a></span>
+    </footer>
+  </div>
+</body>
+</html>
